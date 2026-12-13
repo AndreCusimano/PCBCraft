@@ -188,6 +188,7 @@ pub fn demo_assembly(ws: &mut Workspace) -> Option<u64> {
     Some(id)
 }
 
+#[cfg(any(test, feature = "test-support"))]
 fn doc_mut(ws: &mut Workspace, id: u64) -> Option<&mut Document> {
     ws.projects.iter_mut().flat_map(|p| p.docs.iter_mut()).find(|d| d.id == id)
 }
