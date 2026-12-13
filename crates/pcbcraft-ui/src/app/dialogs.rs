@@ -456,20 +456,44 @@ impl DlgWin {
         let body = |ui: &mut egui::Ui| {
             ui.add_enabled_ui(!confirming, |ui| body(ui));
         };
-        let mut open = true;
+        // Same look as the real dialog window: the dark title row (with the close-only control) and the body
+        // frame, not egui's own blue title bar.
+        let radius = ui_kit::viewport_radius(ctx);
+        let mut closed = false;
         let mut w = egui::Window::new(self.title.clone())
+            .id(egui::Id::new(("dlg_embedded", &self.key)))
+            .title_bar(false)
             .collapsible(false)
             .resizable(false)
-            .anchor(Align2::CENTER_CENTER, [0.0, 0.0]);
-        if let Some(sz) = self.embedded_size {
-            w = w.fixed_size(sz);
-        }
-        if !self.shot {
-            w = w.open(&mut open);
-        }
-        w.show(ctx, body);
-        let close = yes || self.esc_after(ctx, confirming, !open);
-        if !open || close {
+            .anchor(Align2::CENTER_CENTER, [0.0, 0.0])
+            .frame(
+                egui::Frame::default()
+                    .fill(pal::BG)
+                    .stroke(Stroke::new(1.0_f32, pal::BORDER))
+                    .corner_radius(egui::CornerRadius::same(radius))
+                    .shadow(ctx.style().visuals.window_shadow)
+                    .inner_margin(egui::Margin::same(0)),
+            );
+        w = match self.embedded_size {
+            Some(sz) => w.fixed_size(sz),
+            None => w.default_size(self.size).min_size(self.min),
+        };
+        w.show(ctx, |ui| {
+            ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+            let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 30.0), Sense::hover());
+            ui.painter()
+                .rect_filled(rect, ui_kit::window_corners(radius, [true, true, false, false]), pal::TITLE);
+            ui.painter()
+                .text(rect.center(), Align2::CENTER_CENTER, &self.title, FontId::proportional(13.5), pal::TEXT);
+            if super::window_controls::draw(ui, rect, super::window_controls::Caps::CLOSE_ONLY, false, "dlg_emb") == Some(super::window_controls::WinCmd::Close)
+                && !self.shot
+            {
+                closed = true;
+            }
+            egui::Frame::default().inner_margin(egui::Margin::same(10)).show(ui, |ui| body(ui));
+        });
+        let close = yes || self.esc_after(ctx, confirming, closed);
+        if closed || close {
             ctx.data_mut(|d| d.insert_temp(Self::cancel_id(), true));
         }
     }
