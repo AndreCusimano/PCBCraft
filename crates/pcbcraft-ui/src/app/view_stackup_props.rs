@@ -133,7 +133,7 @@ pub(super) fn impedance_props_ui(ui: &mut egui::Ui, stack: &mut Stackup, st: &mu
     ui.label(bold_text("Impedance Profile"));
     prop_row(ui, "Description", |ui| ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(FIELD_W)));
     prop_row(ui, "Type", |ui| {
-        crate::ui_kit::combo(ui, "props_kind", kind_label(p.kind), crate::ui_kit::ComboW::Medium, |ui| {
+        crate::ui_kit::combo_px(ui, "props_kind", kind_label(p.kind), FIELD_W, |ui| {
             for k in KINDS {
                 ui.selectable_value(&mut p.kind, k, kind_label(k));
             }
@@ -164,7 +164,7 @@ pub(super) fn via_props_ui(ui: &mut egui::Ui, stack: &mut Stackup, st: &mut Stac
         let cur = if which == 0 { p.from } else { p.to };
         prop_row(ui, label, |ui| {
             let mut sel: Layer = cur;
-            crate::ui_kit::combo(ui, salt, cur.name(), crate::ui_kit::ComboW::Medium, |ui| {
+            crate::ui_kit::combo_px(ui, salt, cur.name(), FIELD_W, |ui| {
                 for l in &cu {
                     ui.selectable_value(&mut sel, *l, l.name());
                 }
