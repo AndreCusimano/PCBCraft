@@ -307,6 +307,7 @@ impl WorkbenchApp {
             if ui.link("‹ Back").clicked() {
                 back = true;
             }
+            ui.add_space(12.0);
             ui.label(ui_kit::bold_text("New Project").color(pal::TEXT));
         });
         if let Some(e) = f.error.as_ref() {
