@@ -681,7 +681,11 @@ fn key_of(asm: &Assembly, base: &Path, gen: &dyn Fn(u64) -> u64, ws: &Workspace,
         })
         .collect();
     serde_json::to_string(&content).unwrap_or_default().hash(&mut h);
-    crate::mesh3d::model_paths::models_generation().hash(&mut h);
+    // Only the items that read model files (boards, linked models and projects) follow the models being
+    // loaded: an assembly made only of embedded snapshots does not rebuild when another view loads a model.
+    if asm.items.iter().any(|i| i.embedded.is_none()) {
+        crate::mesh3d::model_paths::models_generation().hash(&mut h);
+    }
     for item in &asm.items {
         if let Some(e) = &item.embedded {
             e.key.hash(&mut h);
