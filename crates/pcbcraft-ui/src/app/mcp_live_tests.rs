@@ -85,14 +85,8 @@ const FIXTURES: &[(&str, &str)] = &[
         "kicad_place",
         r#"{"document":"DemoBoard.SchDoc","library":"NoSuchKicadLib","item":"R","x":100,"y":100}"#,
     ),
-    (
-        "kicad_read_footprint",
-        concat!(r#"{"path":""#, env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/kicad_r0603.kicad_mod\"}"),
-    ),
-    (
-        "kicad_import_footprints",
-        concat!(r#"{"path":""#, env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/kicad_r0603.kicad_mod\"}"),
-    ),
+    ("kicad_read_footprint", r#"{"path":"@MANIFEST@/tests/fixtures/kicad_r0603.kicad_mod"}"#),
+    ("kicad_import_footprints", r#"{"path":"@MANIFEST@/tests/fixtures/kicad_r0603.kicad_mod"}"#),
     ("open_document", r#"{"document":"DemoBoard.PcbDoc"}"#),
     ("create_project", r#"{"name":"Amplifier.PrjPcb"}"#),
     ("create_full_project", r#"{"name":"Full.PrjPcb","layers":4,"thickness":1.2,"hdi":"standard"}"#),
@@ -742,7 +736,9 @@ fn fixture_dir() -> std::path::PathBuf {
 
 fn fill_args(raw: &str, dir: &Path) -> Value {
     // Forward slashes: a Windows path's backslashes would be read as JSON escapes (Windows accepts `/` too).
-    let text = raw.replace("@DIR@", &dir.display().to_string().replace('\\', "/"));
+    let text = raw
+        .replace("@DIR@", &dir.display().to_string().replace('\\', "/"))
+        .replace("@MANIFEST@", &env!("CARGO_MANIFEST_DIR").replace('\\', "/"));
     serde_json::from_str(&text).unwrap_or_else(|e| panic!("bad fixture JSON {raw}: {e}"))
 }
 
