@@ -741,7 +741,8 @@ fn fixture_dir() -> std::path::PathBuf {
 }
 
 fn fill_args(raw: &str, dir: &Path) -> Value {
-    let text = raw.replace("@DIR@", &dir.display().to_string());
+    // Forward slashes: a Windows path's backslashes would be read as JSON escapes (Windows accepts `/` too).
+    let text = raw.replace("@DIR@", &dir.display().to_string().replace('\\', "/"));
     serde_json::from_str(&text).unwrap_or_else(|e| panic!("bad fixture JSON {raw}: {e}"))
 }
 
