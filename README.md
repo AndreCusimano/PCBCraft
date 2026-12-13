@@ -4,6 +4,37 @@ PCBCraft is a schematic capture and PCB layout desktop application written in Ru
 
 Status: Early development (0.x): file formats may still change.
 
+## Screenshots
+
+The screenshots show a split keyboard project. Click one to see it at full size.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/01-new-project.png"><img src="docs/screenshots/01-new-project.png" alt="New project"></a><br><b>New project</b>: Start from title block, stack-up, rules and output job templates. Import from KiCad (Altium: to be defined).</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/02-general-library.png"><img src="docs/screenshots/02-general-library.png" alt="General library"></a><br><b>General library</b>: Components with symbol, footprint and 3D model, parameters and purchase links.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/03-hierarchical-schematic.png"><img src="docs/screenshots/03-hierarchical-schematic.png" alt="Hierarchical schematic"></a><br><b>Hierarchical schematic</b>: Sheets and project parameters; rooms can be generated from the sheets.</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/04-schematic.png"><img src="docs/screenshots/04-schematic.png" alt="Schematic"></a><br><b>Schematic</b>: Selected component with its properties, pins and footprint in the side panel.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/05-pcb-2d.png"><img src="docs/screenshots/05-pcb-2d.png" alt="PCB 2D"></a><br><b>PCB 2D</b>: Nets and component library on the left, layers and colours on the right.</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/06-pcb-3d.png"><img src="docs/screenshots/06-pcb-3d.png" alt="PCB 3D"></a><br><b>PCB 3D</b>: STEP models, view cube, transparency and visibility per object type.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/07-split-view.png"><img src="docs/screenshots/07-split-view.png" alt="Split view"></a><br><b>Split view</b>: Schematic and board in sync; views can be split across windows and screens.</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/08-assembly.png"><img src="docs/screenshots/08-assembly.png" alt="Assembly"></a><br><b>Assembly</b>: The board and its mechanical case (STEP) in one 3D model.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/09-stack-up.png"><img src="docs/screenshots/09-stack-up.png" alt="Stack-up"></a><br><b>Stack-up</b>: Layers and materials, impedance profiles with calculator, via types.</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/10-template.png"><img src="docs/screenshots/10-template.png" alt="Template"></a><br><b>Template</b>: Sheet, grid, zones and a title block with parameters.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/screenshots/11-design-rules.png"><img src="docs/screenshots/11-design-rules.png" alt="Design rules"></a><br><b>Design rules</b>: Rules with priority, scope and categories.</td>
+    <td width="50%" valign="top"><a href="docs/screenshots/12-output-job.png"><img src="docs/screenshots/12-output-job.png" alt="Output job"></a><br><b>Output job</b>: Gerber X2, drill, BOM, pick and place, PDF and STEP in one run.</td>
+  </tr>
+</table>
+
 ## Download
 
 Prebuilt archives are attached to each release on the [GitHub Releases page](https://github.com/AndreCusimano/PCBCraft/releases):
