@@ -80,6 +80,19 @@ Each release also includes `SHA256SUMS.txt` to verify the downloads.
 
 Run the tests with `cargo test --workspace`.
 
+## Release builds
+
+The six release archives are built on a Mac with `scripts/release.sh`, one target at a time: macOS natively,
+Linux with [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) and Windows with
+[cargo-xwin](https://github.com/rust-cross/cargo-xwin).
+
+```sh
+brew install zig
+cargo install --locked cargo-zigbuild cargo-xwin
+scripts/release.sh            # writes dist/*.tar.gz, dist/*.zip and dist/SHA256SUMS.txt
+gh release create v<version> dist/*
+```
+
 ## Command line
 
 ```sh

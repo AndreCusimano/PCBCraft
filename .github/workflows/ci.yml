@@ -1,10 +1,9 @@
 name: CI
 
-# Runs only for a version tag (vX.Y.Z), together with the Release workflow: pushes to dev and main
-# start no Actions, so they use no Actions minutes.
+# Started by hand only (Actions tab, "Run workflow"): pushes and tags start nothing, so they use no Actions
+# minutes. Releases are built on a Mac with scripts/release.sh.
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always

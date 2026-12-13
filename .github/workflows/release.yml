@@ -1,8 +1,9 @@
 name: Release
 
+# Started by hand only (Actions tab, "Run workflow", choosing a tag): a tag push starts nothing. Releases are
+# normally built on a Mac with scripts/release.sh and uploaded with gh release create.
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -86,8 +87,9 @@ jobs:
           NAME="pcbcraft-${VERSION}-${TARGET}"
           STAGE="$RUNNER_TEMP/stage"
           APP="$STAGE/PCBCraft.app"
-          mkdir -p "$APP/Contents/MacOS" dist
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist
           cp "target/$TARGET/release/pcbcraft" "$APP/Contents/MacOS/pcbcraft"
+          cp crates/pcbcraft-ui/assets/pcbcraft.icns "$APP/Contents/Resources/pcbcraft.icns"
           chmod +x "$APP/Contents/MacOS/pcbcraft"
           cat > "$APP/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
@@ -101,6 +103,8 @@ jobs:
               <key>CFBundleIdentifier</key>
               <string>io.github.pcbcraft</string>
               <key>CFBundleExecutable</key>
+              <string>pcbcraft</string>
+              <key>CFBundleIconFile</key>
               <string>pcbcraft</string>
               <key>CFBundlePackageType</key>
               <string>APPL</string>
