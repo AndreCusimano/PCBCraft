@@ -206,9 +206,9 @@ pub(super) fn split_drag(h: &mut [f32; 3], k: usize, d: f32, min: f32) {
     h[k + 1] -= d;
 }
 
-/// Heights of the three bands for `total` px: the stored fractions (default 40 % / 40 % / 20 %), each at least `min`.
+/// Heights of the three bands for `total` px: the stored fractions (default a third each), each at least `min`.
 pub(super) fn band_heights(frac: [f32; 2], total: f32, min: f32) -> [f32; 3] {
-    let [f0, f1] = if frac[0] > 0.0 && frac[1] > 0.0 { frac } else { [0.40, 0.40] };
+    let [f0, f1] = if frac[0] > 0.0 && frac[1] > 0.0 { frac } else { [1.0 / 3.0, 1.0 / 3.0] };
     let h0 = (f0 * total).clamp(min, (total - 2.0 * min).max(min));
     let h1 = (f1 * total).clamp(min, (total - h0 - min).max(min));
     [h0, h1, (total - h0 - h1).max(min)]
@@ -609,9 +609,9 @@ mod tests {
     }
 
     #[test]
-    fn default_bands_are_40_40_20_percent() {
+    fn default_bands_are_a_third_each() {
         let h = band_heights([0.0, 0.0], 600.0, 110.0);
-        assert_eq!(h, [240.0, 240.0, 120.0]);
+        assert!(h.iter().all(|x| (x - 200.0).abs() < 0.01), "{h:?}");
         // with little room every band keeps the (lower) minimum
         let h = band_heights([0.0, 0.0], 330.0, MIN_BAND);
         assert!(h.iter().all(|x| *x >= MIN_BAND - 0.01));
