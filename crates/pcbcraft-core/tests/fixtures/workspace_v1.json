@@ -1,0 +1,901 @@
+{
+  "name": "Project Group 1.DsnWrk",
+  "projects": [
+    {
+      "name": "Sensor_V2.PrjPcb",
+      "variants": [
+        "[No Variations]"
+      ],
+      "current_variant": 0,
+      "docs": [
+        {
+          "id": 10,
+          "name": "Sensor_V2.SchDoc",
+          "kind": {
+            "Sheet": {
+              "title": "Sensor_V2",
+              "grid": 10.0,
+              "show_grid": true,
+              "snap": true,
+              "paper": "A4",
+              "show_zones": true,
+              "zones_h": 8,
+              "zones_v": 6,
+              "origin_upper": true,
+              "show_border": true,
+              "sheet_color": [
+                255,
+                252,
+                240
+              ],
+              "hotspot_snap": true,
+              "params": {
+                "ApprovedBy": "*",
+                "Author": "*",
+                "CheckedBy": "*",
+                "CompanyName": "*",
+                "DrawnBy": "*",
+                "Engineer": "*",
+                "Organization": "*",
+                "Revision": "*"
+              },
+              "parts": [],
+              "wires": [],
+              "labels": []
+            }
+          }
+        },
+        {
+          "id": 11,
+          "name": "Sensor_V2.PcbDoc",
+          "kind": {
+            "Pcb": {
+              "board_w": 80000000,
+              "board_h": 60000000,
+              "corner": 3000000,
+              "grid": 250000,
+              "min_width": 200000,
+              "footprints": [],
+              "tracks": [],
+              "vias": [],
+              "texts": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DemoBoard.PrjPcb",
+      "variants": [
+        "[No Variations]",
+        "Prod"
+      ],
+      "current_variant": 0,
+      "docs": [
+        {
+          "id": 1,
+          "name": "DemoBoard.SchDoc",
+          "kind": {
+            "Sheet": {
+              "title": "DemoBoard",
+              "grid": 10.0,
+              "show_grid": true,
+              "snap": true,
+              "paper": "A4",
+              "show_zones": true,
+              "zones_h": 8,
+              "zones_v": 6,
+              "origin_upper": true,
+              "show_border": true,
+              "sheet_color": [
+                255,
+                252,
+                240
+              ],
+              "hotspot_snap": true,
+              "params": {
+                "ApprovedBy": "*",
+                "Author": "*",
+                "CheckedBy": "*",
+                "CompanyName": "*",
+                "DrawnBy": "*",
+                "Engineer": "*",
+                "Organization": "*",
+                "Revision": "*"
+              },
+              "parts": [
+                {
+                  "kind": "Power",
+                  "pos": [
+                    200.0,
+                    200.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "VCC",
+                  "description": ""
+                },
+                {
+                  "kind": "Resistor",
+                  "pos": [
+                    200.0,
+                    250.0
+                  ],
+                  "rot": 1,
+                  "designator": "R1",
+                  "value": "10k",
+                  "description": ""
+                },
+                {
+                  "kind": "Capacitor",
+                  "pos": [
+                    200.0,
+                    340.0
+                  ],
+                  "rot": 1,
+                  "designator": "C1",
+                  "value": "100n",
+                  "description": ""
+                },
+                {
+                  "kind": "Ground",
+                  "pos": [
+                    200.0,
+                    400.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "GND",
+                  "description": ""
+                },
+                {
+                  "kind": "Chip",
+                  "pos": [
+                    400.0,
+                    300.0
+                  ],
+                  "rot": 0,
+                  "designator": "U1",
+                  "value": "TIMER",
+                  "description": ""
+                },
+                {
+                  "kind": "Power",
+                  "pos": [
+                    330.0,
+                    240.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "VCC",
+                  "description": ""
+                },
+                {
+                  "kind": "Ground",
+                  "pos": [
+                    300.0,
+                    370.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "GND",
+                  "description": ""
+                },
+                {
+                  "kind": "Port",
+                  "pos": [
+                    520.0,
+                    270.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "OUT",
+                  "description": ""
+                },
+                {
+                  "kind": "Resistor",
+                  "pos": [
+                    600.0,
+                    400.0
+                  ],
+                  "rot": 0,
+                  "designator": "R2",
+                  "value": "470",
+                  "description": ""
+                },
+                {
+                  "kind": "Diode",
+                  "pos": [
+                    680.0,
+                    400.0
+                  ],
+                  "rot": 0,
+                  "designator": "D1",
+                  "value": "LED",
+                  "description": ""
+                },
+                {
+                  "kind": "Ground",
+                  "pos": [
+                    740.0,
+                    440.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "GND",
+                  "description": ""
+                },
+                {
+                  "kind": "Capacitor",
+                  "pos": [
+                    560.0,
+                    560.0
+                  ],
+                  "rot": 1,
+                  "designator": "C2",
+                  "value": "10u",
+                  "description": ""
+                },
+                {
+                  "kind": "Power",
+                  "pos": [
+                    560.0,
+                    520.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "VCC",
+                  "description": ""
+                },
+                {
+                  "kind": "Ground",
+                  "pos": [
+                    560.0,
+                    600.0
+                  ],
+                  "rot": 0,
+                  "designator": "",
+                  "value": "GND",
+                  "description": ""
+                }
+              ],
+              "wires": [
+                {
+                  "points": [
+                    [
+                      200.0,
+                      200.0
+                    ],
+                    [
+                      200.0,
+                      230.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      200.0,
+                      270.0
+                    ],
+                    [
+                      200.0,
+                      320.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      200.0,
+                      360.0
+                    ],
+                    [
+                      200.0,
+                      400.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      200.0,
+                      290.0
+                    ],
+                    [
+                      360.0,
+                      290.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      360.0,
+                      270.0
+                    ],
+                    [
+                      330.0,
+                      270.0
+                    ],
+                    [
+                      330.0,
+                      240.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      360.0,
+                      330.0
+                    ],
+                    [
+                      300.0,
+                      330.0
+                    ],
+                    [
+                      300.0,
+                      370.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      440.0,
+                      270.0
+                    ],
+                    [
+                      520.0,
+                      270.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      520.0,
+                      400.0
+                    ],
+                    [
+                      580.0,
+                      400.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      620.0,
+                      400.0
+                    ],
+                    [
+                      660.0,
+                      400.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      700.0,
+                      400.0
+                    ],
+                    [
+                      740.0,
+                      400.0
+                    ],
+                    [
+                      740.0,
+                      440.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      560.0,
+                      520.0
+                    ],
+                    [
+                      560.0,
+                      540.0
+                    ]
+                  ]
+                },
+                {
+                  "points": [
+                    [
+                      560.0,
+                      580.0
+                    ],
+                    [
+                      560.0,
+                      600.0
+                    ]
+                  ]
+                }
+              ],
+              "labels": [
+                {
+                  "pos": [
+                    460.0,
+                    270.0
+                  ],
+                  "text": "OUT"
+                },
+                {
+                  "pos": [
+                    530.0,
+                    400.0
+                  ],
+                  "text": "OUT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 2,
+          "name": "DemoBoard.PcbDoc",
+          "kind": {
+            "Pcb": {
+              "board_w": 80000000,
+              "board_h": 64000000,
+              "corner": 4000000,
+              "grid": 250000,
+              "min_width": 200000,
+              "footprints": [
+                {
+                  "kind": "KeySwitch",
+                  "designator": "SW1",
+                  "comment": "Key",
+                  "pos": [
+                    14000000,
+                    14000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "KeySwitch",
+                  "designator": "SW2",
+                  "comment": "Key",
+                  "pos": [
+                    66000000,
+                    14000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "KeySwitch",
+                  "designator": "SW3",
+                  "comment": "Key",
+                  "pos": [
+                    14000000,
+                    50000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "KeySwitch",
+                  "designator": "SW4",
+                  "comment": "Key",
+                  "pos": [
+                    66000000,
+                    50000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "Dip8",
+                  "designator": "U1",
+                  "comment": "TIMER",
+                  "pos": [
+                    40000000,
+                    24000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "Header4",
+                  "designator": "J1",
+                  "comment": "Header 4",
+                  "pos": [
+                    40000000,
+                    48000000
+                  ],
+                  "rot": 1,
+                  "bottom": false
+                },
+                {
+                  "kind": "Res0603",
+                  "designator": "R1",
+                  "comment": "10k",
+                  "pos": [
+                    24000000,
+                    30000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "Res0603",
+                  "designator": "R2",
+                  "comment": "470",
+                  "pos": [
+                    56000000,
+                    30000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "Cap0603",
+                  "designator": "C1",
+                  "comment": "100n",
+                  "pos": [
+                    34000000,
+                    36000000
+                  ],
+                  "rot": 1,
+                  "bottom": false
+                },
+                {
+                  "kind": "Cap0603",
+                  "designator": "C2",
+                  "comment": "10u",
+                  "pos": [
+                    46000000,
+                    36000000
+                  ],
+                  "rot": 1,
+                  "bottom": false
+                },
+                {
+                  "kind": "Led0805",
+                  "designator": "D1",
+                  "comment": "LED",
+                  "pos": [
+                    40000000,
+                    8000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "MountHole",
+                  "designator": "H1",
+                  "comment": "Hole",
+                  "pos": [
+                    4500000,
+                    32000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                },
+                {
+                  "kind": "MountHole",
+                  "designator": "H2",
+                  "comment": "Hole",
+                  "pos": [
+                    75500000,
+                    32000000
+                  ],
+                  "rot": 0,
+                  "bottom": false
+                }
+              ],
+              "tracks": [
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      16540000,
+                      8920000
+                    ],
+                    [
+                      30000000,
+                      8920000
+                    ],
+                    [
+                      36190000,
+                      15110000
+                    ],
+                    [
+                      36190000,
+                      20190000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      62190000,
+                      11460000
+                    ],
+                    [
+                      52000000,
+                      11460000
+                    ],
+                    [
+                      43810000,
+                      19650000
+                    ],
+                    [
+                      43810000,
+                      20190000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      24800000,
+                      30000000
+                    ],
+                    [
+                      31460000,
+                      30000000
+                    ],
+                    [
+                      36190000,
+                      25270000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      55200000,
+                      30000000
+                    ],
+                    [
+                      48540000,
+                      30000000
+                    ],
+                    [
+                      43810000,
+                      25270000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      34000000,
+                      35200000
+                    ],
+                    [
+                      34000000,
+                      30000000
+                    ],
+                    [
+                      36190000,
+                      27810000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      46000000,
+                      35200000
+                    ],
+                    [
+                      46000000,
+                      30000000
+                    ],
+                    [
+                      43810000,
+                      27810000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Top",
+                  "width": 300000,
+                  "points": [
+                    [
+                      41000000,
+                      8000000
+                    ],
+                    [
+                      46000000,
+                      8000000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      16540000,
+                      44920000
+                    ],
+                    [
+                      23200000,
+                      38260000
+                    ],
+                    [
+                      23200000,
+                      30000000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      62190000,
+                      47460000
+                    ],
+                    [
+                      56800000,
+                      42070000
+                    ],
+                    [
+                      56800000,
+                      30000000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      36190000,
+                      48000000
+                    ],
+                    [
+                      36190000,
+                      39000000
+                    ],
+                    [
+                      34000000,
+                      36800000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      43810000,
+                      48000000
+                    ],
+                    [
+                      43810000,
+                      39000000
+                    ],
+                    [
+                      46000000,
+                      36800000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      46000000,
+                      8000000
+                    ],
+                    [
+                      67620000,
+                      8000000
+                    ],
+                    [
+                      68540000,
+                      8920000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      10190000,
+                      47460000
+                    ],
+                    [
+                      10190000,
+                      56000000
+                    ],
+                    [
+                      30730000,
+                      56000000
+                    ],
+                    [
+                      38730000,
+                      48000000
+                    ]
+                  ]
+                },
+                {
+                  "layer": "Bottom",
+                  "width": 300000,
+                  "points": [
+                    [
+                      68540000,
+                      44920000
+                    ],
+                    [
+                      68540000,
+                      56000000
+                    ],
+                    [
+                      49270000,
+                      56000000
+                    ],
+                    [
+                      41270000,
+                      48000000
+                    ]
+                  ]
+                }
+              ],
+              "vias": [
+                {
+                  "pos": [
+                    46000000,
+                    8000000
+                  ],
+                  "dia": 800000,
+                  "hole": 400000
+                }
+              ],
+              "texts": [
+                {
+                  "layer": "TopOverlay",
+                  "pos": [
+                    40000000,
+                    60000000
+                  ],
+                  "text": "DemoBoard v1.0",
+                  "height": 3000000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 3,
+          "name": "DemoBoard.BomDoc",
+          "kind": "Bom"
+        },
+        {
+          "id": 4,
+          "name": "Script1.pas",
+          "kind": {
+            "Script": "{ Script1.pas\n  Sample script: shows a few lines in the Messages panel.\n  Use Tools > Run Script (F9) to try it. }\n\nProcedure Main;\nVar\n    Count : Integer;\nBegin\n    Count := 3;\n    ShowMessage('Hello from Script1');\n    ShowMessage('This workspace has a sample board');\n    If Count > 2 Then\n        ShowMessage('Script finished');\nEnd;\n"
+          }
+        }
+      ]
+    }
+  ],
+  "next_id": 20,
+  "format": 1
+}

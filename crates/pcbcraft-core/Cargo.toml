@@ -1,0 +1,28 @@
+[package]
+name = "pcbcraft-core"
+description = "PCBCraft core library: data model, connectivity, design rules, routing, outputs and file exchange"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "pcbcraft_core"
+path = "src/lib.rs"
+
+[features]
+# Test helpers (demo workspaces, fixtures) that the UI crate's tests also use.
+test-support = []
+
+[dependencies]
+emath.workspace = true
+ecolor.workspace = true
+epaint_default_fonts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+chrono.workspace = true
+i_overlay.workspace = true
+rstar.workspace = true
+miniz_oxide.workspace = true
+ab_glyph.workspace = true

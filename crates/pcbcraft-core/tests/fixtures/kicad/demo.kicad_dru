@@ -1,0 +1,14 @@
+(version 1)
+(rule "Power clearance"
+  (constraint clearance (min 0.35mm))
+  (condition "A.NetClass == 'Power' && B.NetClass == 'Power'"))
+(rule "HighSpeed width"
+  (constraint track_width (min 0.15mm) (opt 0.2mm) (max 0.3mm))
+  (condition "A.NetClass == 'HighSpeed'"))
+(rule "Edge clearance"
+  (constraint edge_clearance (min 0.5mm)))
+(rule "Length match"
+  (constraint length (min 10mm)))
+(rule "Pad rule"
+  (constraint clearance (min 0.25mm))
+  (condition "A.Pad == 'x'"))

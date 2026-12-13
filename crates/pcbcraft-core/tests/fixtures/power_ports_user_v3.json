@@ -1,0 +1,661 @@
+{
+  "format": 3,
+  "symbols": [
+    {
+      "name": "Arrow Port",
+      "description": "Arrow Port",
+      "prefix": "",
+      "default_value": "VCC",
+      "power": "Power",
+      "parts": 1,
+      "bbox": [
+        [
+          -8.001844,
+          -28.402737
+        ],
+        [
+          8.001844,
+          0.0
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 3,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Polygon": {
+            "pts": [
+              [
+                0.0,
+                -17.0
+              ],
+              [
+                -4.0,
+                -10.0
+              ],
+              [
+                4.0,
+                -10.0
+              ]
+            ],
+            "filled": false,
+            "fill": "None"
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              -19.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterBottom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wave Port",
+      "description": "Wave Port",
+      "prefix": "",
+      "default_value": "VCC",
+      "power": "Power",
+      "parts": 1,
+      "bbox": [
+        [
+          -10.0,
+          -24.402737
+        ],
+        [
+          10.0,
+          0.0
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 3,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Polyline": {
+            "pts": [
+              [
+                -10.0,
+                -10.0
+              ],
+              [
+                -5.0,
+                -13.0
+              ],
+              [
+                0.0,
+                -10.0
+              ],
+              [
+                5.0,
+                -7.0
+              ],
+              [
+                10.0,
+                -10.0
+              ]
+            ],
+            "stroke": "Thick14"
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              -15.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterBottom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Earth Port",
+      "description": "Earth Port",
+      "prefix": "",
+      "default_value": "GND",
+      "power": "Ground",
+      "parts": 1,
+      "bbox": [
+        [
+          -10.0,
+          0.0
+        ],
+        [
+          10.0,
+          29.402737
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 1,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Line": {
+            "a": [
+              -10.0,
+              10.0
+            ],
+            "b": [
+              10.0,
+              10.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              20.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterCenter",
+            "style": {
+              "align": "Center",
+              "valign": "Top",
+              "color": null,
+              "size": null,
+              "font": "",
+              "bold": false,
+              "italic": false,
+              "line_align": "Left"
+            }
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              -4.0,
+              11.0
+            ],
+            "b": [
+              -10.0,
+              18.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              2.0,
+              11.0
+            ],
+            "b": [
+              -4.0,
+              18.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              8.0,
+              11.0
+            ],
+            "b": [
+              2.0,
+              18.0
+            ],
+            "stroke": "Line"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ground Port",
+      "description": "Ground Port",
+      "prefix": "",
+      "default_value": "GND",
+      "power": "Ground",
+      "parts": 1,
+      "bbox": [
+        [
+          -10.0,
+          0.0
+        ],
+        [
+          10.0,
+          28.402737
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 1,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Line": {
+            "a": [
+              -10.0,
+              10.0
+            ],
+            "b": [
+              10.0,
+              10.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              -6.0,
+              13.5
+            ],
+            "b": [
+              6.0,
+              13.5
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              -2.0,
+              17.0
+            ],
+            "b": [
+              2.0,
+              17.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              19.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterCenter",
+            "style": {
+              "align": "Center",
+              "valign": "Top",
+              "color": null,
+              "size": null,
+              "font": "",
+              "bold": false,
+              "italic": false,
+              "line_align": "Left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Circle Port",
+      "description": "Circle Port",
+      "prefix": "",
+      "default_value": "VCC",
+      "power": "Power",
+      "parts": 1,
+      "bbox": [
+        [
+          -8.001844,
+          -29.402737
+        ],
+        [
+          8.001844,
+          0.0
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 3,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Circle": {
+            "c": [
+              0.0,
+              -14.0
+            ],
+            "r": 4.0,
+            "filled": false
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              -20.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterBottom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Signal Ground",
+      "description": "Signal Ground",
+      "prefix": "",
+      "default_value": "GND",
+      "power": "Ground",
+      "parts": 1,
+      "bbox": [
+        [
+          -8.303958,
+          0.0
+        ],
+        [
+          8.303958,
+          29.402737
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Power",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 10.0,
+          "dir": 1,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Polygon": {
+            "pts": [
+              [
+                -7.0,
+                10.0
+              ],
+              [
+                7.0,
+                10.0
+              ],
+              [
+                0.0,
+                18.0
+              ]
+            ],
+            "filled": false
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              20.0
+            ],
+            "text": "{value}",
+            "size": 8.0,
+            "align": "CenterCenter",
+            "style": {
+              "align": "Center",
+              "valign": "Top",
+              "color": null,
+              "size": null,
+              "font": "",
+              "bold": false,
+              "italic": false,
+              "line_align": "Left"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hidden": [],
+  "directives": [
+    {
+      "name": "Parameter Set",
+      "description": "",
+      "prefix": "",
+      "default_value": "",
+      "power": null,
+      "parts": 1,
+      "bbox": [
+        [
+          -4.007805,
+          -16.201368
+        ],
+        [
+          4.007805,
+          0.0
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Passive",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 0.0,
+          "dir": 3,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Circle": {
+            "c": [
+              0.0,
+              -11.25
+            ],
+            "r": 4.007805,
+            "filled": false,
+            "width": 0.1,
+            "fill": "None",
+            "fill_color": [
+              224,
+              48,
+              48,
+              255
+            ]
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              0.0,
+              -0.0
+            ],
+            "b": [
+              0.0,
+              -7.0
+            ],
+            "stroke": "Line"
+          }
+        },
+        {
+          "Text": {
+            "pos": [
+              0.0,
+              -11.5
+            ],
+            "text": "i",
+            "size": 8.0,
+            "align": "CenterCenter",
+            "style": {
+              "align": "Center",
+              "valign": "Middle",
+              "color": [
+                150,
+                16,
+                16,
+                255
+              ],
+              "size": null,
+              "font": "",
+              "bold": false,
+              "italic": false,
+              "line_align": "Left"
+            },
+            "upright": true
+          }
+        }
+      ],
+      "icon": {
+        "texts": true
+      }
+    },
+    {
+      "name": "Differential Pair",
+      "description": "",
+      "prefix": "",
+      "default_value": "",
+      "power": null,
+      "parts": 1,
+      "bbox": [
+        [
+          -0.0,
+          -5.0
+        ],
+        [
+          11.0,
+          0.0
+        ]
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "ptype": "Passive",
+          "pos": [
+            0.0,
+            0.0
+          ],
+          "len": 0.0,
+          "dir": 3,
+          "show_number": false,
+          "show_name": false,
+          "part": 0
+        }
+      ],
+      "graphics": [
+        {
+          "Line": {
+            "a": [
+              4.0,
+              -3.0
+            ],
+            "b": [
+              11.0,
+              -3.0
+            ],
+            "stroke": "Line",
+            "width": 0.1
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              4.0,
+              -5.0
+            ],
+            "b": [
+              11.0,
+              -5.0
+            ],
+            "stroke": "Line",
+            "width": 0.1
+          }
+        },
+        {
+          "Line": {
+            "a": [
+              -0.0,
+              -0.0
+            ],
+            "b": [
+              4.0,
+              -4.0
+            ],
+            "stroke": "Line"
+          }
+        }
+      ]
+    }
+  ]
+}

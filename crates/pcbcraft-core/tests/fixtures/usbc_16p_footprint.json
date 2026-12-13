@@ -1,0 +1,529 @@
+{
+ "name": "ConnUSB-C_16p",
+ "description": "",
+ "prefix": "",
+ "pads": [
+  {
+   "number": "A1",
+   "pos": [
+    -3200000,
+    -575000
+   ],
+   "size": [
+    600000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 90000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "A4",
+   "pos": [
+    -2400000,
+    -575000
+   ],
+   "size": [
+    600000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 90000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "A5",
+   "pos": [
+    -1250000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "A6",
+   "pos": [
+    -250000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "A7",
+   "pos": [
+    250000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "A8",
+   "pos": [
+    1270000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B1",
+   "pos": [
+    3200000,
+    -575000
+   ],
+   "size": [
+    600000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 90000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B4",
+   "pos": [
+    2400000,
+    -575000
+   ],
+   "size": [
+    600000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 90000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B5",
+   "pos": [
+    1750000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B6",
+   "pos": [
+    750000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 0.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B7",
+   "pos": [
+    -750000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "B8",
+   "pos": [
+    -1750000,
+    -575000
+   ],
+   "size": [
+    300000,
+    1150000
+   ],
+   "shape": "Rect",
+   "corner_radius": 45000,
+   "hole": 0,
+   "layers": "Top",
+   "rot_deg": 180.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 0,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "SH",
+   "pos": [
+    -4320000,
+    0
+   ],
+   "size": [
+    2100000,
+    1000000
+   ],
+   "shape": "Rect",
+   "corner_radius": 500000,
+   "hole": 600000,
+   "layers": "Through",
+   "rot_deg": 90.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 1700000,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "SH",
+   "pos": [
+    -4320000,
+    4180000
+   ],
+   "size": [
+    1800000,
+    1000000
+   ],
+   "shape": "Rect",
+   "corner_radius": 500000,
+   "hole": 600000,
+   "layers": "Through",
+   "rot_deg": 90.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 1400000,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "SH",
+   "pos": [
+    4320000,
+    0
+   ],
+   "size": [
+    2100000,
+    1000000
+   ],
+   "shape": "Rect",
+   "corner_radius": 500000,
+   "hole": 600000,
+   "layers": "Through",
+   "rot_deg": 90.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 1700000,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  },
+  {
+   "number": "SH",
+   "pos": [
+    4320000,
+    4180000
+   ],
+   "size": [
+    1800000,
+    1000000
+   ],
+   "shape": "Rect",
+   "corner_radius": 500000,
+   "hole": 600000,
+   "layers": "Through",
+   "rot_deg": 90.0,
+   "paste": true,
+   "mask_expansion": 0,
+   "paste_expansion": null,
+   "stack": null,
+   "custom": [],
+   "slot": 1400000,
+   "mask": "Exposed",
+   "anchor": "Centre",
+   "hole_rot_deg": 0.0
+  }
+ ],
+ "graphics": [
+  {
+   "Line": {
+    "layer": "TopOverlay",
+    "a": [
+     -4500000,
+     1500000
+    ],
+    "b": [
+     -4500000,
+     2750000
+    ],
+    "width": 100000
+   }
+  },
+  {
+   "Line": {
+    "layer": "TopOverlay",
+    "a": [
+     -4500000,
+     5500000
+    ],
+    "b": [
+     -4500000,
+     6800000
+    ],
+    "width": 100000
+   }
+  },
+  {
+   "Line": {
+    "layer": "TopOverlay",
+    "a": [
+     -4500000,
+     6800000
+    ],
+    "b": [
+     4500000,
+     6800000
+    ],
+    "width": 100000
+   }
+  },
+  {
+   "Line": {
+    "layer": "TopOverlay",
+    "a": [
+     4500000,
+     1500000
+    ],
+    "b": [
+     4500000,
+     3000000
+    ],
+    "width": 100000
+   }
+  },
+  {
+   "Line": {
+    "layer": "TopOverlay",
+    "a": [
+     4500000,
+     5500000
+    ],
+    "b": [
+     4500000,
+     6800000
+    ],
+    "width": 100000
+   }
+  }
+ ],
+ "courtyard": [
+  [
+   -5070000,
+   -1400000
+  ],
+  [
+   5070000,
+   7050000
+  ]
+ ],
+ "npth": [
+  [
+   [
+    -2890000,
+    500000
+   ],
+   650000
+  ],
+  [
+   [
+    2890000,
+    500000
+   ],
+   650000
+  ]
+ ],
+ "bodies": [],
+ "show_designator": true,
+ "net_ties": [],
+ "models": [
+  {
+   "path": "${LIB}/3D Models/ConnUSB-C_16p.stp",
+   "offset": [
+    0,
+    -2035000,
+    1650000
+   ],
+   "rot_deg": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "scale": 1.0
+  }
+ ],
+ "texts": [],
+ "layers": {
+  "added": [],
+  "names": []
+ }
+}

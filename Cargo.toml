@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+default-members = ["crates/pcbcraft-ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.89"
+
+[workspace.dependencies]
+eframe = "0.31"
+emath = "0.31"
+ecolor = "0.31"
+epaint_default_fonts = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+i_overlay = "9"
+rstar = "0.12"
+rfd = "0.17"
+miniz_oxide = "0.8"
+ab_glyph = "0.2.32"
+earcut = "0.4.12"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Debug builds: dependencies fully optimised, the workspace lightly, so STEP
+# tessellation and the 3D view stay usable under `cargo run`.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
