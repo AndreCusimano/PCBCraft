@@ -396,8 +396,9 @@ mod tests {
         let sibling = store_path(&proj, &lib.join("part.step"));
         assert_eq!(inside, Path::new("Models").join("case.step").display().to_string());
         assert_eq!(sibling, Path::new("..").join("Lib").join("3D Models").join("part.step").display().to_string());
-        let far = store_path(&proj, Path::new("/opt/elsewhere/x.step"));
-        assert_eq!(far, "/opt/elsewhere/x.step", "a file far away stays absolute");
+        let far_path = if cfg!(windows) { r"C:\opt\elsewhere\x.step" } else { "/opt/elsewhere/x.step" };
+        let far = store_path(&proj, Path::new(far_path));
+        assert_eq!(far, far_path, "a file far away stays absolute");
         // A pasted absolute path is stored the same way; a typed relative one stays as typed.
         assert_eq!(store_typed(&proj, &format!("\"{}\"", proj.join("Models").join("case.step").display())), inside);
         assert_eq!(store_typed(&proj, "a/b.stl"), "a/b.stl");

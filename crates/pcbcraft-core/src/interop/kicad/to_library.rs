@@ -582,6 +582,7 @@ mod tests {
   (model "elsewhere/Found.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))"#;
 
     #[test]
+    #[cfg_attr(windows, ignore = "the fixture names a symbol library with ':', which Windows file names cannot hold")]
     fn converts_small_library_and_reads_back() {
         let dir = std::env::temp_dir().join(format!("pcbc_k2l_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
@@ -633,6 +634,7 @@ mod tests {
 
     /// The converter writes the new folder format (four files) and reads it back with the same contents.
     #[test]
+    #[cfg_attr(windows, ignore = "the fixture names a symbol library with ':', which Windows file names cannot hold")]
     fn writes_the_new_library_format_and_reads_it_back() {
         let src = sample_tree("format");
         let mut c = convert(&Options {
@@ -663,6 +665,7 @@ mod tests {
 
     /// One library per symbol file, each in its own folder; the file name is cleaned for a folder name.
     #[test]
+    #[cfg_attr(windows, ignore = "the fixture names a symbol library with ':', which Windows file names cannot hold")]
     fn one_per_file_writes_a_folder_per_symbol_library() {
         let src = sample_tree("perfile");
         let mut c = convert(&Options {
