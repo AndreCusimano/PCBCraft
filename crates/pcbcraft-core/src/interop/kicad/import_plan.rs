@@ -15,7 +15,7 @@ use crate::model::{
 };
 use crate::power_ports::{self, Stored};
 use crate::project::library_store::{self, StoreItem, StoreKind};
-use crate::sheet_geom::reroute::{best_offset, reroute_pin, NetCtx, PinOutcome};
+use crate::sheet_geom::symbol_swap::{connectivity_changes, swap_symbol};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -1679,53 +1679,9 @@ fn drawing_points(d: &SchDrawing) -> Vec<[f32; 2]> {
     }
 }
 
-/// Two points are the same point (positions from different float paths differ by rounding only).
-const SAME_PT: f32 = 0.01;
-
-fn same_pt(a: [f32; 2], b: [f32; 2]) -> bool {
-    (a[0] - b[0]).abs() < SAME_PT && (a[1] - b[1]).abs() < SAME_PT
-}
-
-/// The pins of a placed part in sheet coordinates, as (pin number, tip), in definition order.
-fn pin_table(sheet: &Sheet, p: &crate::model::Part) -> Vec<(String, [f32; 2])> {
-    let Some(def) = sheet.symbol_of(p) else { return vec![] };
-    let numbers: Vec<String> = def.view(p.alt, p.part).pins.iter().map(|pd| pd.number.clone()).collect();
-    numbers
-        .into_iter()
-        .zip(crate::sheet_geom::pins_world(sheet, p).into_iter().map(|q| [q.x, q.y]))
-        .collect()
-}
-
-/// The pins of part `i` as (pad, tip): a pin's pad is the one its pin map gives it (its number when the map has none).
-fn pads(sheet: &Sheet, i: usize, pin_map: &[(String, String)]) -> Vec<(String, [f32; 2])> {
-    let p = sheet.parts[i].clone();
-    pin_table(sheet, &p)
-        .into_iter()
-        .map(|(num, at)| {
-            let pad = pin_map
-                .iter()
-                .find(|(pin, _)| *pin == num)
-                .map(|(_, pad)| pad.clone())
-                .unwrap_or_else(|| num.clone());
-            (pad, at)
-        })
-        .collect()
-}
-
 fn set_component(sheet: &mut Sheet, i: usize, t: &Target) {
     sheet.parts[i].component = t.component.clone();
     sheet.parts[i].footprint = t.footprint_name.clone();
-}
-
-/// The netlist of one sheet of the project, alone: `shell` is the project without its documents.
-fn sheet_netlist(sheet: &Sheet, doc: u64, shell: &Project, used: &Library) -> crate::netlist::Netlist {
-    let mut project = shell.clone();
-    project.docs.push(Document {
-        id: doc,
-        name: String::new(),
-        kind: DocKind::Sheet(Box::new(sheet.clone())),
-    });
-    crate::netlist::extract(&project, used)
 }
 
 /// Every net name, and every label, port and off-sheet name, of the project.
@@ -1753,10 +1709,8 @@ struct SwapOutcome {
 }
 
 /// Gives part `i` of the sheet of document `doc` the library symbol `t`, and joins its moved pins again
-/// (`sheet::reroute`). Transactional: the connectivity of the sheet is compared with the sheet before the swap (the
-/// part taking its new component, so that the pads read as they will), and a moved pin that cannot be joined also
-/// undoes it. Then the sheet is restored and the part takes the KiCad drawing with the library component, as
-/// `SymbolMode::Kicad` does.
+/// (`symbol_swap::swap_symbol`). The part takes its new component first, so the pads read as they will. When the swap
+/// is undone, the part keeps the KiCad drawing with the library component, as `SymbolMode::Kicad` does.
 #[allow(clippy::too_many_arguments)]
 fn swap_part(
     sheet: &mut Sheet,
@@ -1768,46 +1722,13 @@ fn swap_part(
     used: &Library,
     taken: &mut HashSet<String>,
 ) -> SwapOutcome {
-    let snap = sheet.clone();
-    let mut base = snap.clone();
-    set_component(&mut base, i, t);
-    let base_nl = sheet_netlist(&base, doc, shell, used);
-    let mut ctx = NetCtx::build(&snap, &base_nl, i, taken.clone());
-    let old = pads(sheet, i, &[]);
-    sheet.symbols.insert(t.symbol.name.clone(), t.symbol.clone());
-    sheet.parts[i].symbol = t.symbol.name.clone();
     set_component(sheet, i, t);
-    // The library symbol is not mirrored: the KiCad mirror goes on the part before the new pins are read.
-    sheet.parts[i].mirror_x |= mirror.0;
-    sheet.parts[i].mirror_y |= mirror.1;
-    let shift = best_offset(&old, &pads(sheet, i, &t.pin_map));
-    sheet.parts[i].pos = [sheet.parts[i].pos[0] + shift[0], sheet.parts[i].pos[1] + shift[1]];
-    let new = pads(sheet, i, &t.pin_map);
-    ctx.add_pins(&new);
-    let mut out = SwapOutcome::default();
-    let mut failed = false;
-    for (pad, old_tip) in &old {
-        let Some((_, new_tip)) = new.iter().find(|(p, _)| p == pad) else { continue };
-        if same_pt(*old_tip, *new_tip) {
-            continue;
-        }
-        match reroute_pin(sheet, i, pad, *old_tip, *new_tip, &mut ctx) {
-            PinOutcome::Wired => out.rerouted = true,
-            PinOutcome::Labelled => out.labelled = true,
-            PinOutcome::Failed => failed = true,
-        }
+    let r = swap_symbol(sheet, i, doc, &t.symbol, &t.pin_map, mirror, shell, used, taken);
+    SwapOutcome {
+        rerouted: r.rerouted,
+        labelled: r.labelled,
+        fell_back: !r.swapped,
     }
-    let after = sheet_netlist(sheet, doc, shell, used);
-    if failed || !connectivity_changes(&base_nl, &after).is_empty() {
-        *sheet = snap;
-        set_component(sheet, i, t);
-        return SwapOutcome {
-            fell_back: true,
-            ..SwapOutcome::default()
-        };
-    }
-    *taken = ctx.taken;
-    out
 }
 
 /// The library symbol's pins and the pin map of `library`'s `component`, from the `prep` items read by `analyze`.
@@ -1849,61 +1770,6 @@ pub fn refresh_symbol_states(rows: &mut [CompRow], libs: &LibContext) {
         };
         set_symbol_state(row, lib_pins.as_ref());
     }
-}
-
-/// The nets of a netlist as (name, nodes), a node being (designator, pad). The pad is the pin mapped through the
-/// component's pin map when the netlist has one.
-fn node_groups(nl: &crate::netlist::Netlist) -> Vec<(String, BTreeSet<(String, String)>)> {
-    let maps: HashMap<&str, &Vec<(String, String)>> = nl.components.iter().map(|c| (c.designator.as_str(), &c.pin_map)).collect();
-    nl.nets
-        .iter()
-        .filter(|n| !n.pins.is_empty())
-        .map(|n| {
-            let set = n
-                .pins
-                .iter()
-                .map(|p| {
-                    let pad = maps
-                        .get(p.designator.as_str())
-                        .and_then(|m| m.iter().find(|(pin, _)| *pin == p.pin).map(|(_, pad)| pad.clone()))
-                        .unwrap_or_else(|| p.pin.clone());
-                    (p.designator.clone(), pad)
-                })
-                .collect();
-            (n.name.clone(), set)
-        })
-        .collect()
-}
-
-/// The KiCad nets whose pins are not on the same nets after the swaps (split, or joined with another net), as
-/// "net NAME (designators)".
-fn connectivity_changes(before: &crate::netlist::Netlist, after: &crate::netlist::Netlist) -> Vec<String> {
-    let b = node_groups(before);
-    let a = node_groups(after);
-    let a_of: HashMap<&(String, String), usize> = a.iter().enumerate().flat_map(|(j, (_, set))| set.iter().map(move |n| (n, j))).collect();
-    let b_of: HashMap<&(String, String), usize> = b.iter().enumerate().flat_map(|(i, (_, set))| set.iter().map(move |n| (n, i))).collect();
-    let mut changed: BTreeSet<usize> = BTreeSet::new();
-    for (i, (_, set)) in b.iter().enumerate() {
-        let groups: BTreeSet<Option<usize>> = set.iter().map(|n| a_of.get(n).copied()).collect();
-        let whole = groups.len() == 1 && groups.iter().flatten().next().is_some_and(|&j| a[j].1 == *set);
-        if !whole {
-            changed.insert(i);
-        }
-    }
-    for (_, set) in a.iter() {
-        let groups: BTreeSet<Option<usize>> = set.iter().map(|n| b_of.get(n).copied()).collect();
-        if groups.len() > 1 {
-            changed.extend(groups.into_iter().flatten());
-        }
-    }
-    changed
-        .into_iter()
-        .map(|i| {
-            let (name, set) = &b[i];
-            let des: BTreeSet<&str> = set.iter().map(|(d, _)| d.as_str()).collect();
-            format!("net {name} ({})", des.into_iter().collect::<Vec<_>>().join(", "))
-        })
-        .collect()
 }
 
 fn upsert_def<T>(list: &mut Vec<T>, item: T, key: impl Fn(&T) -> &String) {
@@ -2284,6 +2150,7 @@ mod tests {
     use crate::interop::kicad::{fp, pcb, project as kproject, sch};
     use crate::model::{FpTextKind, Layer, NetId, Part, Pcb, Wire};
     use crate::power_ports;
+    use crate::sheet_geom::symbol_swap::{connectivity_changes, pin_table, same_pt, sheet_netlist};
     /// A small KiCad project: R1 (on the board), R2 (no board footprint), GND (flagged power), VBAT (a power_in pin
     /// that KiCad does not flag), one footprint on the board whose symbol is not in the schematic, and a text with
     /// KiCad variables.
@@ -3109,15 +2976,20 @@ mod tests {
 
     #[test]
     fn swap_part_falls_back_when_a_pin_lands_on_another_net() {
-        // Another net's wire runs through the new tip of pin 1 (60, 100): the swap is undone.
-        let other = Wire {
-            points: vec![[60.0, 90.0], [60.0, 110.0]],
+        // Another net's wires block every candidate shift: the mean shift (0) puts pin 1's new tip on the wire at
+        // x = 60, the shift that puts pin 1 on its old tip (+20) puts pin 2's new tip on the wire at x = 160, and the
+        // shift that puts pin 2 on its old tip (-20) puts pin 1's new tip on the wire at x = 40. The swap is undone.
+        let vertical = |x: f32| Wire {
+            points: vec![[x, 90.0], [x, 110.0]],
             net_no: 0,
             locked: false,
             width: Default::default(),
             color: None,
         };
-        let (mut sheet, target, shell) = swap_case(Some(other), false);
+        let (mut sheet, target, shell) = swap_case(None, false);
+        for x in [60.0, 160.0, 40.0] {
+            sheet.wires.push(vertical(x));
+        }
         let before = sheet.clone();
         let used = Library {
             dir: PathBuf::new(),
@@ -3134,6 +3006,37 @@ mod tests {
         assert_eq!(sheet.parts[0].component, "R", "the library component is kept");
         assert_eq!(sheet.wires.len(), before.wires.len());
         assert!(sheet.labels.is_empty());
+    }
+
+    #[test]
+    fn swap_part_shifts_by_an_anchor_when_the_mean_shift_is_blocked() {
+        // The same case with only the wire at x = 60: the mean shift (0) fails, the shift that puts pin 1 on its old
+        // tip (+20) works, and pin 2 is joined back to its old tip. The connectivity does not change.
+        let vertical = Wire {
+            points: vec![[60.0, 90.0], [60.0, 110.0]],
+            net_no: 0,
+            locked: false,
+            width: Default::default(),
+            color: None,
+        };
+        let (mut sheet, target, shell) = swap_case(Some(vertical), false);
+        let used = Library {
+            dir: PathBuf::new(),
+            items: vec![],
+            symbols: vec![],
+            footprints: vec![],
+            mem_types: None,
+            persist: false,
+            last_error: None,
+        };
+        let before = sheet.clone();
+        let nl_before = sheet_netlist(&before, 1, &shell, &used);
+        let out = swap_part(&mut sheet, 0, 1, &target, (false, false), &shell, &used, &mut HashSet::new());
+        assert!(!out.fell_back, "{out:?}");
+        assert_eq!(sheet.parts[0].symbol, "R2x", "the library symbol is used");
+        assert_eq!(sheet.parts[0].pos, [120.0, 100.0], "moved by the anchor shift");
+        let nl_after = sheet_netlist(&sheet, 1, &shell, &used);
+        assert!(connectivity_changes(&nl_before, &nl_after).is_empty());
     }
 
     #[test]

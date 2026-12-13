@@ -177,16 +177,44 @@ impl WorkbenchApp {
                     st.pcb.edit_gen += 1;
                 }
                 self.uids_dirty = true;
-                self.status = format!(
+                let done = format!(
                     "Updated {} component(s) from {}: {} part(s), {} footprint(s)",
                     rep.components,
                     self.lib.name(),
                     rep.parts,
                     rep.footprints
                 );
+                // The parts that kept their symbol: the first three in the status line, each one in the Messages panel.
+                let mut status = done.clone();
+                if !rep.kept_symbol.is_empty() {
+                    let first: Vec<&str> = rep.kept_symbol.iter().take(3).map(|(_, t)| t.as_str()).collect();
+                    status.push_str(&format!("; {} part(s) kept their symbol: {}", rep.kept_symbol.len(), first.join(", ")));
+                    if rep.kept_symbol.len() > 3 {
+                        status.push_str(" ...");
+                    }
+                }
+                self.status = status;
+                self.lib_message(MsgClass::Info, self.active, done);
+                for (id, text) in rep.kept_symbol {
+                    self.lib_message(MsgClass::Warning, Some(id), text);
+                }
             }
-            Err(e) => self.status = e,
+            Err(e) => {
+                self.lib_message(MsgClass::Error, self.active, e.clone());
+                self.status = e;
+            }
         }
+    }
+
+    /// Adds a message of a library update to the Messages panel, on the document `doc_id` (the active document when
+    /// None): its name is the document's, or the project's when the document is not found.
+    fn lib_message(&mut self, class: MsgClass, doc_id: Option<u64>, text: String) {
+        let id = doc_id.or(self.active);
+        let doc = id
+            .and_then(|id| find_doc(&self.ws, id))
+            .map(|d| d.name.clone())
+            .unwrap_or_else(|| self.ws.name.clone());
+        self.add_message(class, &doc, "Library", text, id);
     }
 
     /// Edit > Update From Libraries (all out-of-sync components of the active project) or Update Selected From
@@ -338,6 +366,7 @@ impl WorkbenchApp {
                     let placed: Vec<Placed> = rows.iter().filter(|r| r.on).flat_map(|r| r.status.placed.iter().copied()).collect();
                     if placed.is_empty() {
                         self.status = "No component is ticked".into();
+                        self.lib_message(MsgClass::Warning, self.active, "No component is ticked".into());
                     } else {
                         acts.push(Action::LibApply { pi, placed });
                     }
@@ -389,4 +418,21 @@ pub(crate) fn row_ui(ui: &mut egui::Ui, row: &LibRow) -> bool {
         });
     });
     clicked
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failed_library_update_is_an_error_in_the_messages() {
+        let mut app = WorkbenchApp::new_headless();
+        // No project 0: the update fails, and the failure is in the status line and in the Messages panel.
+        app.libsync_run(0, &[]);
+        assert_eq!(app.status, "No such project");
+        let m = app.messages.last().expect("a message");
+        assert!(matches!(m.class, MsgClass::Error));
+        assert_eq!(m.source, "Library");
+        assert_eq!(m.text, "No such project");
+    }
 }

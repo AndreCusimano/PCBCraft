@@ -14,6 +14,7 @@ pub mod port_io;
 pub mod props_part_pins;
 pub mod reroute;
 pub mod sheet_links;
+pub mod symbol_swap;
 pub mod text_style;
 pub mod title_block;
 

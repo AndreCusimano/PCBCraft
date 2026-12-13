@@ -14,6 +14,7 @@ use super::store_ops::is_library_items;
 use crate::library::{LibComponent, Library};
 use crate::library_ops::components_of_project;
 use crate::model::{DocKind, Document, Footprint, FootprintDef, Part, Project, ProjectLibrary, SymbolDef, Workspace};
+use crate::sheet_geom::symbol_swap::swap_symbol;
 
 use serde::Serialize;
 use std::collections::{BTreeSet, HashSet};
@@ -134,6 +135,8 @@ pub struct UpdateReport {
     pub footprints: usize,
     pub components: usize,
     pub before: Vec<(u64, DocKind)>,
+    /// The parts that kept their symbol (no swap was possible): (document id, "DESIGNATOR: reason").
+    pub kept_symbol: Vec<(u64, String)>,
 }
 
 /// The name a schematic part is listed under (see `components_of_project`).
@@ -795,7 +798,13 @@ pub fn update(ws: &mut Workspace, pi: usize, lib: &Library, placed: &[Placed]) -
         }
     }
 
-    // The placed objects. Each touched document is saved (for undo) before it changes.
+    // The placed objects. Each touched document is saved (for undo) before it changes. The shell is the project
+    // without its documents: the netlist of one sheet is read from it (`swap_symbol`).
+    let shell = Project {
+        docs: vec![],
+        ..ws.projects[pi].clone()
+    };
+    let mut taken: HashSet<String> = HashSet::new();
     for doc in ws.projects[pi].docs.iter_mut() {
         let id = doc.id;
         match &mut doc.kind {
@@ -804,12 +813,34 @@ pub fn update(ws: &mut Workspace, pi: usize, lib: &Library, placed: &[Placed]) -
                     continue;
                 }
                 report.before.push((id, DocKind::Sheet(s.clone())));
-                let symbols = &mut s.symbols;
-                for p in s.parts.iter_mut().filter(|p| part_uids.contains(&p.uid)) {
-                    if let Some(sd) = lib.symbol(&p.symbol) {
-                        symbols.insert(p.symbol.clone(), sd);
+                let idxs: Vec<usize> = (0..s.parts.len()).filter(|&i| part_uids.contains(&s.parts[i].uid)).collect();
+                for i in idxs {
+                    let name = part_component(&s.parts[i]);
+                    // A library symbol with another name than the part's: the part takes it with its pins joined again
+                    // (`swap_symbol`). When no swap works, the part keeps its symbol and the list says so.
+                    let mut swapped = false;
+                    if let Some(lc) = lib.component(&name) {
+                        if let Some(sym) = lc.symbol.as_deref() {
+                            if s.parts[i].symbol != sym {
+                                if let Some(def) = lib.symbol(sym) {
+                                    let r = swap_symbol(s, i, id, &def, &lc.pin_map, (false, false), &shell, lib, &mut taken);
+                                    swapped = r.swapped;
+                                    if !r.swapped {
+                                        let text = format!("{}: {}", s.parts[i].designator, r.reason.unwrap_or_default());
+                                        report.kept_symbol.push((id, text));
+                                    }
+                                }
+                            }
+                        }
                     }
-                    if let Some(lc) = lib.component(&part_component(p)) {
+                    if !swapped {
+                        if let Some(sd) = lib.symbol(&s.parts[i].symbol) {
+                            let key = s.parts[i].symbol.clone();
+                            s.symbols.insert(key, sd);
+                        }
+                    }
+                    if let Some(lc) = lib.component(&name) {
+                        let p = &mut s.parts[i];
                         for (k, v) in &lc.params {
                             match p.params.iter_mut().find(|(pk, _)| pk == k) {
                                 Some(e) => e.1 = v.clone(),
@@ -1238,6 +1269,37 @@ mod tests {
         for n in ["Resistor_10k", "Capacitor_100n"] {
             assert_eq!(status(&ws, &lib, pi, n).unwrap().state, SyncState::UpToDate, "{n}");
         }
+    }
+
+    #[test]
+    fn update_swaps_to_the_library_symbol_name_when_the_pins_are_the_same() {
+        // The part uses a symbol with another name than its component's symbol (the same pins): the update gives the
+        // part the component's symbol, and the status is up to date afterwards.
+        let (mut ws, pi) = fresh();
+        sync_project(&mut ws, pi, &no_lib());
+        let mut lib = lib_of(&ws, pi);
+        let lc_name = "Resistor_10k";
+        let sym_name = lib.component(lc_name).unwrap().symbol.clone().unwrap();
+        // The part keeps an older copy of the symbol under another name; the library's symbol has changed since.
+        let mut alt = lib.symbol(&sym_name).unwrap();
+        alt.name = "myResistor:R_10k".into();
+        lib.symbols.iter_mut().find(|s| s.name == sym_name).unwrap().description = "Ceramic capacitor, revised".into();
+        let idx = {
+            let s = sheet_mut(&mut ws, pi);
+            let idx = s.parts.iter().position(|p| part_component(p) == lc_name).unwrap();
+            // The component is named explicitly: without one, a part's component is its symbol and value.
+            s.parts[idx].component = lc_name.into();
+            s.parts[idx].symbol = alt.name.clone();
+            s.symbols.insert(alt.name.clone(), alt.clone());
+            idx
+        };
+        let st = status(&ws, &lib, pi, lc_name).unwrap();
+        assert_ne!(st.state, SyncState::UpToDate, "{:?}", st.changes);
+        let rep = update(&mut ws, pi, &lib, &st.placed).unwrap();
+        assert!(rep.kept_symbol.is_empty(), "{:?}", rep.kept_symbol);
+        assert_eq!(sheet_mut(&mut ws, pi).parts[idx].symbol, sym_name);
+        let st = status(&ws, &lib, pi, lc_name).unwrap();
+        assert_eq!(st.state, SyncState::UpToDate, "{:?}", st.changes);
     }
 
     #[test]
